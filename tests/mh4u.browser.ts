@@ -10,7 +10,7 @@ for (const width of [390, 1440])
         "mh4u-native",
         "Monster Hunter 4 Ultimate — Native",
         "https://github.com/khorne-hub/4u-native",
-        "0.1.9.2",
+        "1.0.1.1",
       ],
       [
         "mh4u",
