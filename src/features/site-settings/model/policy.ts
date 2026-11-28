@@ -4,7 +4,7 @@ export const modeSchema = z.enum(["normal", "downloads-paused", "maintenance"]);
 export const settingsSchema = z
   .object({
     mode: modeSchema,
-    pausedProjects: z.array(z.enum(["mh-tri", "mh-tri-low-spec", "share-mode", "mh4u", "mh4u-native", "mdm"])).max(6),
+    pausedProjects: z.array(z.enum(["warcraft-iii-bvo", "mh-tri", "mh-tri-low-spec", "share-mode", "mh4u", "mh4u-native", "mdm"])).max(7),
     message: z.string().trim().max(180),
   })
   .strict();

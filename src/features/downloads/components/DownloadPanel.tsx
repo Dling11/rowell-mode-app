@@ -24,8 +24,9 @@ export function DownloadPanel({
   policy: SitePolicy;
   relatedProject?: Project;
 }) {
-  const approvedPlatforms = project.platforms.filter(platform => !project.approvedTags || Boolean(project.approvedTags[platform]));
+  const approvedPlatforms = project.platforms.filter(platform => project.externalDownloads?.[platform] || !project.approvedTags || Boolean(project.approvedTags[platform]));
   const allowed = downloadsAllowed(policy, project.id) && approvedPlatforms.length > 0;
+  const sourceUrl = project.sourceUrl || project.repository;
   return (
     <section className={styles.panel} aria-label="Get this project">
       <p className="eyebrow">
@@ -44,7 +45,9 @@ export function DownloadPanel({
           <p className={styles.hint}>
             {project.id === "share-mode" && project.version === "1.0.2"
               ? "This older public build uses the Share-Me-Rowell name. Newer work is not included."
-              : "Choose your platform. Packages are hosted on GitHub Releases."}
+              : project.externalDownloads
+                ? "The Android APK opens on MediaFire."
+                : "Choose your platform. Packages are hosted on GitHub Releases."}
           </p>
           {allowed ? (
             approvedPlatforms.map((platform) => (
@@ -52,6 +55,8 @@ export function DownloadPanel({
                 key={platform}
                 className={`button ${styles.download}`}
                 href={`/download/${project.id}/${platform}`}
+                target={project.externalDownloads?.[platform] ? "_blank" : undefined}
+                rel={project.externalDownloads?.[platform] ? "noreferrer" : undefined}
               >
                 <span>
                   {platform === "android" ? (
@@ -93,15 +98,15 @@ export function DownloadPanel({
               ? "Downloads for this experimental app are temporarily unavailable. You can explore its source code on the separate Low Spec branch."
               : "There’s no public APK yet. You can explore the source and follow the project on GitHub."}
           </p>
-          <a
+          {sourceUrl && <a
             className={`button secondary ${styles.download}`}
-            href={project.sourceUrl || project.repository}
+            href={sourceUrl}
             target="_blank"
             rel="noreferrer"
           >
             <Code2 size={16} /> Explore source code <ArrowUpRight size={15} />
             <span className="sr-only"> (opens a new tab)</span>
-          </a>
+          </a>}
         </>
       )}
       {project.release && (

@@ -17,6 +17,16 @@ test("download policy fails closed and emergency overrides cannot reopen it",()=
   assert.equal(settingsSchema.safeParse({...defaultSettings,secret:"bad"}).success,false);
 });
 
+test("the external BVO APK can be paused without approving a GitHub release", () => {
+  const settings = settingsSchema.parse({ ...defaultSettings, pausedProjects: ["warcraft-iii-bvo"] });
+  const policy = { ...settings, available: true, configured: true };
+  assert.equal(downloadsAllowed(policy, "warcraft-iii-bvo"), false);
+  assert.equal(downloadsAllowed(policy, "mh-tri"), true);
+  assert.equal(releasePointerSchema.safeParse({
+    projectId: "warcraft-iii-bvo", platform: "android", tag: "v104", asset: "Warcraft-III-BVO-Mobile-v104.apk",
+  }).success, false);
+});
+
 const pointer:ReleasePointer={projectId:"mh-tri",platform:"android",tag:"rowell-1.4.13",asset:"MH3_Rowell_Dev-arm64.apk"};
 const url="https://github.com/Dling11/monster_hunter_tri_emulator/releases/download/rowell-1.4.13/MH3_Rowell_Dev-arm64.apk";
 const release={tag_name:pointer.tag,draft:false,prerelease:true,published_at:"2026-10-28T16:35:04Z",assets:[{name:pointer.asset,size:20726772,browser_download_url:url,state:"uploaded"}]};

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Download, Swords } from "lucide-react";
 
 const icons: Record<string, string> = {
+  "warcraft-iii-bvo": "/images/warcraft-iii-bvo-icon.png",
   "mh-tri": "/images/mh-tri-icon.png",
   "mh-tri-low-spec": "/images/mh-tri-icon.png",
   "share-mode": "/images/share-mode-icon.svg",

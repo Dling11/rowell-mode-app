@@ -169,6 +169,39 @@ export const projects: Project[] = [
     resources: [{ title: "Upstream documentation", url: "https://github.com/anefzaoui/misterdownloadmanager/tree/main/docs", kind: "Documentation" }],
     releaseDate: "2026-11-09T22:07:32Z",
   },
+  {
+    id: "warcraft-iii-bvo",
+    name: "Warcraft III — BVO",
+    shortName: "Warcraft III BVO",
+    category: "Community project",
+    summary: "Bleach vs One Piece New World 5.0 on Android.",
+    description: "Play BVO on Android with adjustable touch controls, a recipe-aware shop, and support for custom map imports. LAN play is still in testing. Provide your own compatible Warcraft III game data.",
+    status: "Released",
+    platforms: ["android"],
+    version: "104",
+    releaseLabel: "Android release · MediaFire",
+    repository: null,
+    release: "https://nikushimi-19-hub.vercel.app/apps/warcraft-iii-bvo",
+    externalDownloads: {
+      android: "https://www.mediafire.com/file/tkd95ocjlhbu7ua/Warcraft-III-BVO-Mobile-v104.apk/file",
+    },
+    credits: null,
+    attribution: "Based on nikoltu’s W3AndroidEngine and Retera’s Warsmash. Warcraft III belongs to Blizzard Entertainment.",
+    highlights: ["Adjustable touch controls", "Shop recipes and item lookup", "BVO New World 5.0"],
+    whatsNew: { version: "104", items: ["Tap Nikushimi19 in the launcher to open the Warcraft III YouTube playlist."] },
+    packageLabels: { android: "v104 · Android APK" },
+    coverImage: { src: "/images/warcraft-iii-bvo-gameplay.webp", alt: "Bleach vs One Piece gameplay with the BVO Mobile touch controls" },
+    setup: [
+      "Install the Android APK. For an update, install over your existing BVO app.",
+      "Open the launcher and import compatible Warcraft III game data if this is your first install.",
+      "Import BVO New World 5.0 if it is missing, then open it from Custom Game.",
+    ],
+    resources: [
+      { title: "BVO setup guide", url: "https://nikushimi-19-hub.vercel.app/apps/warcraft-iii-bvo", kind: "Documentation" },
+      { title: "Warcraft III YouTube playlist", url: "https://www.youtube.com/playlist?list=PLS96ApxQ244A", kind: "Website" },
+    ],
+    releaseDate: "2026-11-28T00:00:00+08:00",
+  },
 ];
 
 export function findProject(id: string) {

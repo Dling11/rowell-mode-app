@@ -12,9 +12,10 @@ export type Project = {
   platforms: Platform[];
   version: string | null;
   releaseLabel: string;
-  repository: string;
+  repository: string | null;
   sourceUrl?: string;
   release: string | null;
+  externalDownloads?: Partial<Record<Platform, string>>;
   credits: string | null;
   attribution: string;
   highlights: string[];

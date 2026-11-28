@@ -37,6 +37,7 @@ export default async function ProjectPage({
   const project = projects.find((p) => p.id === slug);
   if (!project) notFound();
   const whatsNew = getProjectWhatsNew(project);
+  const sourceUrl = project.sourceUrl || project.repository;
   return (
     <main id="main" className="container">
       <Link href="/projects" className={styles.back}>
@@ -89,15 +90,15 @@ export default async function ProjectPage({
           <div className={styles.credits}>
             <p>{project.attribution}</p>
             <div className={styles.sourceLinks}>
-              <a
+              {sourceUrl && <a
                 className="text-link"
-              href={project.sourceUrl || project.repository}
+                href={sourceUrl}
                 target="_blank"
                 rel="noreferrer"
               >
                 <Code2 size={15} /> Source code <ArrowUpRight size={13} />
                 <span className="sr-only"> (opens a new tab)</span>
-              </a>
+              </a>}
               {project.credits && (
                 <a
                   href={project.credits}

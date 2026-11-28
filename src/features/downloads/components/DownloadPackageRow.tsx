@@ -26,12 +26,14 @@ export function DownloadPackageRow({
   policy: SitePolicy;
 }) {
   const published = Boolean(project.release);
+  const externalUrl = project.externalDownloads?.[platform];
   const allowed =
     published &&
     downloadsAllowed(policy, project.id) &&
-    (!project.approvedTags || Boolean(project.approvedTags[platform]));
+    (Boolean(externalUrl) || !project.approvedTags || Boolean(project.approvedTags[platform]));
   const paused = policy.available && !downloadsAllowed(policy, project.id);
-  const tag = project.approvedTags?.[platform] || project.version;
+  const version = externalUrl && project.version ? `v${project.version}` : project.version;
+  const tag = project.approvedTags?.[platform] || version;
   return (
     <li
       className={styles.row}
@@ -106,6 +108,8 @@ export function DownloadPackageRow({
         <DownloadLink
           className={`button ${styles.action}`}
           href={`/download/${project.id}/${platform}`}
+          target={externalUrl ? "_blank" : undefined}
+          rel={externalUrl ? "noreferrer" : undefined}
           aria-label={`Download ${project.name} for ${platform === "android" ? "Android" : "Windows"}`}
         >
           <ArrowDownToLine size={16} />

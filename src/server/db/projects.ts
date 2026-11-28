@@ -63,7 +63,7 @@ export async function getPublicProjects(): Promise<Project[]> {
       const cover = covers.find((c) => c.id === record?.coverMediaId);
       const approvedTags: Project["approvedTags"] = {};
       const packageLabels = { ...project.packageLabels };
-      for (const release of releases) {
+      for (const release of project.repository ? releases : []) {
         const parsed = releasePointerSchema.safeParse(release.pointer);
         if (
           parsed.success &&
